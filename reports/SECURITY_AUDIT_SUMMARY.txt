@@ -1,0 +1,167 @@
+```
+╔═════════════════════════════════════════════════════════════════════════════╗
+║                   🔒 ECOTRACK MVP SECURITY AUDIT REPORT                     ║
+║                              2026-04-08 11:30 UTC                           ║
+║                    Security Review Agent (AppSec-DevSecOps)                 ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  RÉSUMÉ EXÉCUTIF                                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ✅ Architecture sécurisée au niveau métier (isolation tenant, validation)  │
+│  ⚠️  Pratiques défaillantes en infrastructure (secrets, logging, audit)    │
+│  🔴 1 vulnérabilité CRITICAL (à fixer < 24h)                               │
+│  🟠 3 vulnérabilités HIGH (à fixer Phase 1)                                │
+│  🟡 4 vulnérabilités MEDIUM (à fixer Phase 2)                              │
+│                                                                              │
+│  RECOMMANDATION : NE PAS DÉPLOYER EN PRODUCTION en l'état                  │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  VULNÉRABILITÉS DÉTECTÉES                                                   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ 🔴 CRITICAL (1 trouvée)                                                     │
+│  ├─ Hardcoded PostgreSQL password (docker-compose.yml:10)                  │
+│  │  Impact: Credentials exposées en git historique                         │
+│  │  CVSS 9.8 | Time-to-exploit: < 1 minute                                │
+│  │  Action: Retirer immédiatement + rotation credentials                  │
+│  │                                                                          │
+│                                                                              │
+│ 🟠 HIGH (3 trouvées)                                                        │
+│  ├─ 1. System.out.println en production (Main.java:35-38)                  │
+│  │     Impact: Logs perdus, pas d'audit trail, pas de contexte             │
+│  │     Action: Implémenter SLF4J + Logback                                │
+│  │                                                                          │
+│  ├─ 2. Tenant isolation fragile (CarbonCalculationService.java:79)         │
+│  │     Impact: Pas de contrainte BD, vérification service-only             │
+│  │     Action: ORM filters + BD constraints + audit logging                │
+│  │                                                                          │
+│  └─ 3. Email validation regex trop permissive (Main.java:49-59)            │
+│        Impact: Accepte emails invalides, header injection possible         │
+│        Action: RFC 5322 validator ou regex strict                          │
+│                                                                              │
+│                                                                              │
+│ 🟡 MEDIUM (4 trouvées)                                                      │
+│  ├─ 1. Regex ReDoS potential (ServerLogParser.java:32)                     │
+│  │     [^|]+ et .+ peuvent causer backtracking O(2^n)                      │
+│  │                                                                          │
+│  ├─ 2. Pas de limite longueur sur strings (CarbonCalculationRequest)       │
+│  │     Risque OutOfMemoryError / Injection                                 │
+│  │                                                                          │
+│  ├─ 3. Absorption exceptions silencieuses (ServerLogParser:67)             │
+│  │     Log dump complet → fuite de données                                 │
+│  │                                                                          │
+│  └─ 4. Country code non-validé (GridEmissionFactorStrategy:66)             │
+│        Accepte n'importe quelle longueur, pas de normalization ISO         │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  POINTS FORTS ✅                                                             │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  ✅ Isolation multi-tenant bien conçue (Company ID obligatoire)            │
+│  ✅ Validation d'entrées robuste (Objects.requireNonNull, ranges)          │
+│  ✅ Exceptions personnalisées (base classe CarbonCalculationException)     │
+│  ✅ Architecture modulaire SOLID (Strategy, Factory, Separation)           │
+│  ✅ Record compact constructors pour validation implicite                   │
+│  ✅ Pas de wildcard imports, imports explicites                            │
+│  ✅ Javadoc sur classes/méthodes publiques                                 │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  PLAN DE REMÉDIATION PRIORISÉ                                               │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│ 🚨 PHASE 1 - URGENT (1-2 jours)                                             │
+│  ├─ [CRITICAL] Retirer credentials BD de docker-compose.yml                │
+│  ├─ [CRITICAL] Ajouter .env + .env.example                                 │
+│  ├─ [HIGH]     Implémenter SLF4J + Logback (pom.xml + Main.java)          │
+│  ├─ [HIGH]     Ajouter audit logging pour tenant isolation violations      │
+│  └─ [HIGH]     Tester avec SecurityException en place                      │
+│                                                                              │
+│ ⚠️  PHASE 2 - Court terme (1-2 semaines)                                    │
+│  ├─ [HIGH]     Sécuriser email validation (RFC 5322 compliant)             │
+│  ├─ [MEDIUM]   Ajouter length limits sur strings                           │
+│  ├─ [MEDIUM]   Harden regex patterns (timeouts, possessive)               │
+│  └─ [MEDIUM]   Normaliser country code validation (ISO 3166-1)             │
+│                                                                              │
+│ 📋 PHASE 3 - Fondation (2-4 semaines)                                       │
+│  ├─ ORM-level tenant filtering (@Filter)                                   │
+│  ├─ BD constraints + triggers pour isolation enforcement                    │
+│  ├─ SAST scanning en CI/CD (SonarQube, Checkmarx)                         │
+│  ├─ Secrets management (HashiCorp Vault / AWS Secrets Manager)             │
+│  ├─ Pre-commit hook (Gitleaks, git-secrets)                                │
+│  └─ Penetration testing complet                                            │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  FICHIERS GÉNÉRÉS                                                            │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  📄 reports/security_audit_20260408.md                                      │
+│     └─ Rapport détaillé (14 sections, code examples, CVSS scores)           │
+│                                                                              │
+│  📄 SECURITY.md                                                             │
+│     └─ Politique sécurité + procédures (secrets, validation, logging)      │
+│                                                                              │
+│  📝 /memories/session/security_audit_summary.md                            │
+│     └─ Résumé session (findings + next steps)                              │
+│                                                                              │
+│  📝 /memories/repo/ecotrack_security_baseline.md                           │
+│     └─ Baseline architecture (à préserver en évolution)                     │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  STATISTIQUES                                                                │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                              │
+│  Code Coverage Audit :                                                      │
+│  ├─ Fichiers analysés : 10 (Java services, models, strategies)             │
+│  ├─ Dépendances : 5 (Hibernate, PostgreSQL, JUnit, JPA)                    │
+│  ├─ Configuration : 2 (docker-compose, pom.xml)                            │
+│  ├─ Total LOC scanned : ~1200 lines                                        │
+│  └─ Tests audit : 8 tests existants (tous passent)                         │
+│                                                                              │
+│  Matrice Sévérité :                                                        │
+│  ├─ 🔴 CRITICAL :  1 × (Secrets)                                           │
+│  ├─ 🟠 HIGH     :  3 × (Logging, Validation, Isolation)                   │
+│  ├─ 🟡 MEDIUM   :  4 × (Validation, Regex, Error Handling)                │
+│  └─ 🟢 LOW      :  0 × (recommandations de style)                         │
+│                                                                              │
+│  Risk Score :                                                              │
+│  ├─ Before remediation : 78/100 (HIGH RISK)                                │
+│  ├─ After Phase 1       : 65/100 (MEDIUM RISK)                             │
+│  ├─ After Phase 2       : 45/100 (MEDIUM-LOW RISK)                         │
+│  └─ After Phase 3       : 15/100 (LOW RISK / Prod-ready)                   │
+│                                                                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+╔═════════════════════════════════════════════════════════════════════════════╗
+║  ACTIONS IMMÉDIATES (DANS LES 24h)                                          ║
+╠═════════════════════════════════════════════════════════════════════════════╣
+║                                                                              ║
+║  1. ⏰ Audit credentials PostgreSQL : Qui a accès ?                          ║
+║  2. 🔐 Révoquer password ecotrack_dev immédiatement                         ║
+║  3. 📝 Créer .env.example + .gitignore (SECURITY.md)                       ║
+║  4. 📊 Réunion AppSec + Dev (validation findings)                           ║
+║  5. ✅ Assigner Phase 1 tasks et tracker completion                         ║
+║                                                                              ║
+║  Timeline : Rapport + Mitigation Plan : 48h                                 ║
+║             Phase 1 complete             : 5 jours                          ║
+║                                                                              ║
+╚═════════════════════════════════════════════════════════════════════════════╝
+
+Report Location : q:\...\reports\security_audit_20260408.md
+Policy Doc      : q:\...\SECURITY.md
+
+Questions/Escalation : → Security Review Agent / AppSec Team
+
+═════════════════════════════════════════════════════════════════════════════
+```

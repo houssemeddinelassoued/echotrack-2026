@@ -1,0 +1,21 @@
+# Secrets & Configuration
+.env
+.env.local
+.env.production
+**/*.key
+**/*.p12
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Build
+target/
+build/
+*.class
+*.jar
+
+# Logs
+logs/
+*.log

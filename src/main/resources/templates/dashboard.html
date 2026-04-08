@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack – Dashboard Opérationnel</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-gray-50 text-gray-800 antialiased">
+
+  <div class="flex min-h-screen">
+
+    <!-- ───────────── Sidebar ───────────── -->
+    <aside class="hidden md:flex md:w-56 flex-col bg-white border-r border-gray-200">
+      <!-- Logo -->
+      <div class="px-6 py-6">
+        <span class="text-xl font-bold text-brand-700">EcoTrack</span>
+        <p class="text-[10px] uppercase tracking-widest text-gray-400 mt-0.5">Enterprise Tier</p>
+      </div>
+
+      <!-- Navigation -->
+      <nav class="flex-1 px-3 space-y-1" aria-label="Menu principal">
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-50 text-brand-700 font-medium text-sm" aria-current="page">
+          <!-- Icon: dashboard -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 0 1 6 3.75h2.25A2.25 2.25 0 0 1 10.5 6v2.25a2.25 2.25 0 0 1-2.25 2.25H6a2.25 2.25 0 0 1-2.25-2.25V6ZM3.75 15.75A2.25 2.25 0 0 1 6 13.5h2.25a2.25 2.25 0 0 1 2.25 2.25V18a2.25 2.25 0 0 1-2.25 2.25H6A2.25 2.25 0 0 1 3.75 18v-2.25ZM13.5 6a2.25 2.25 0 0 1 2.25-2.25H18A2.25 2.25 0 0 1 20.25 6v2.25A2.25 2.25 0 0 1 18 10.5h-2.25a2.25 2.25 0 0 1-2.25-2.25V6ZM13.5 15.75a2.25 2.25 0 0 1 2.25-2.25H18a2.25 2.25 0 0 1 2.25 2.25V18A2.25 2.25 0 0 1 18 20.25h-2.25a2.25 2.25 0 0 1-2.25-2.25v-2.25Z"/>
+          </svg>
+          Dashboard
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-gray-900 text-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z"/>
+          </svg>
+          Analytics
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-gray-900 text-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 4.5H21"/>
+          </svg>
+          Facilities
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-gray-900 text-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.029-.504 .899-1.11l-1.222-5.7a1.125 1.125 0 0 0-1.1-.89H6.852"/>
+          </svg>
+          Supply Chain
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-gray-900 text-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z"/>
+          </svg>
+          Reporting
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-gray-900 text-sm transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+          </svg>
+          Settings
+        </a>
+      </nav>
+
+      <!-- Generate Report CTA -->
+      <div class="p-4">
+        <button type="button" class="flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-lg bg-brand-700 text-white text-sm font-medium hover:bg-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+          </svg>
+          Generate Report
+        </button>
+      </div>
+    </aside>
+
+    <!-- ───────────── Main area ───────────── -->
+    <div class="flex flex-1 flex-col overflow-hidden">
+
+      <!-- ─── Top bar ─── -->
+      <header class="flex items-center justify-between gap-4 border-b border-gray-200 bg-white px-6 py-3">
+        <!-- Mobile menu button -->
+        <button type="button" class="md:hidden p-2 -ml-2 text-gray-500 hover:text-gray-700" aria-label="Ouvrir le menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+        </button>
+
+        <!-- Search -->
+        <div class="relative flex-1 max-w-md">
+          <label for="search" class="sr-only">Rechercher des données</label>
+          <svg class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"/></svg>
+          <input id="search" type="search" placeholder="Search data points…" class="w-full rounded-lg border border-gray-300 bg-gray-50 py-2 pl-10 pr-4 text-sm placeholder:text-gray-400 focus:border-brand-500 focus:ring-1 focus:ring-brand-500 focus:outline-none transition">
+        </div>
+
+        <!-- Right actions -->
+        <div class="flex items-center gap-4">
+          <!-- Notifications -->
+          <button type="button" class="relative p-1.5 text-gray-500 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-full" aria-label="Notifications">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0"/></svg>
+          </button>
+          <!-- Help -->
+          <button type="button" class="p-1.5 text-gray-500 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-brand-500 rounded-full" aria-label="Aide">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827m0 0v.75m0-3.375a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm-3.375 3.375h.008v.008H9.75v-.008Z"/></svg>
+          </button>
+          <!-- Profile -->
+          <div class="flex items-center gap-3">
+            <div class="hidden sm:block text-right">
+              <p class="text-sm font-medium leading-tight">Alex Mercer</p>
+              <p class="text-xs text-gray-500">Sustainability Lead</p>
+            </div>
+            <div class="h-9 w-9 rounded-full bg-brand-200 flex items-center justify-center text-brand-800 font-semibold text-sm" aria-label="Photo de profil de Alex Mercer">AM</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ─── Page content ─── -->
+      <main class="flex-1 overflow-y-auto px-4 py-6 sm:px-6 lg:px-8">
+
+        <!-- Page heading -->
+        <div class="mb-6">
+          <p class="text-xs font-semibold uppercase tracking-wider text-gray-400">Executive Overview</p>
+          <h1 class="mt-1 text-2xl font-bold text-gray-900 sm:text-3xl">Dashboard Opérationnel</h1>
+        </div>
+
+        <!-- ─── Row 1 : KPI + Chart ─── -->
+        <div class="grid gap-6 lg:grid-cols-2">
+
+          <!-- KPI Card : Empreinte Totale -->
+          <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm" aria-labelledby="kpi-heading">
+            <h2 id="kpi-heading" class="text-sm font-medium text-gray-500">Empreinte Totale du mois</h2>
+            <p class="mt-4 flex items-baseline gap-2">
+              <span class="text-5xl font-extrabold tracking-tight text-gray-900">4,520</span>
+              <span class="text-lg font-medium text-gray-500">kgCO2</span>
+            </p>
+            <!-- Trend badge -->
+            <div class="mt-5">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-3 py-1 text-sm font-medium text-brand-700">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6 9 12.75l4.286-4.286a11.948 11.948 0 0 1 4.306 6.986l.776 5.44m0 0 3.382-3.382M18.368 21.39V17"/>
+                </svg>
+                <span aria-label="Baisse de 12 pourcent par rapport au mois dernier">-12% vs mois dernier</span>
+              </span>
+            </div>
+          </section>
+
+          <!-- Chart placeholder : Évolution 7 jours -->
+          <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm" aria-labelledby="chart-heading">
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-start sm:justify-between">
+              <div>
+                <h2 id="chart-heading" class="text-base font-semibold text-gray-900">Évolution graphique sur 7 jours</h2>
+                <p class="mt-0.5 text-xs text-gray-500">Comparaison des émissions journalières par rapport à l'objectif</p>
+              </div>
+              <!-- Period tabs -->
+              <div class="mt-3 flex gap-1 rounded-lg bg-gray-100 p-0.5 text-xs font-medium sm:mt-0" role="tablist" aria-label="Période">
+                <button role="tab" aria-selected="true" class="rounded-md bg-white px-3 py-1 text-gray-900 shadow-sm">Hebdomadaire</button>
+                <button role="tab" aria-selected="false" class="rounded-md px-3 py-1 text-gray-500 hover:text-gray-700">Mensuel</button>
+              </div>
+            </div>
+
+            <!-- Mock bar chart -->
+            <div class="mt-6 flex items-end justify-between gap-3 h-40" aria-label="Graphique en barres – émissions par jour de la semaine">
+              <div class="flex flex-1 flex-col items-center gap-2">
+                <div class="w-full max-w-[40px] rounded-md bg-gray-200" style="height:40%"></div>
+                <span class="text-[11px] text-gray-400 font-medium">LUN</span>
+              </div>
+              <div class="flex flex-1 flex-col items-center gap-2">
+                <div class="w-full max-w-[40px] rounded-md bg-gray-200" style="height:50%"></div>
+                <span class="text-[11px] text-gray-400 font-medium">MAR</span>
+              </div>
+              <div class="flex flex-1 flex-col items-center gap-2">
+                <div class="w-full max-w-[40px] rounded-md bg-gray-300" style="height:55%"></div>
+                <span class="text-[11px] text-gray-400 font-medium">MER</span>
+              </div>
+              <div class="flex flex-1 flex-col items-center gap-2">
+                <div class="w-full max-w-[40px] rounded-md bg-brand-700" style="height:90%"></div>
+                <span class="text-[11px] text-gray-900 font-semibold">JEU</span>
+              </div>
+              <div class="flex flex-1 flex-col items-center gap-2">
+                <div class="w-full max-w-[40px] rounded-md bg-brand-700" style="height:75%"></div>
+                <span class="text-[11px] text-gray-400 font-medium">VEN</span>
+              </div>
+              <div class="flex flex-1 flex-col items-center gap-2">
+                <div class="w-full max-w-[40px] rounded-md bg-gray-200" style="height:30%"></div>
+                <span class="text-[11px] text-gray-400 font-medium">SAM</span>
+              </div>
+              <div class="flex flex-1 flex-col items-center gap-2">
+                <div class="w-full max-w-[40px] rounded-md bg-gray-200" style="height:20%"></div>
+                <span class="text-[11px] text-gray-400 font-medium">DIM</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ─── Row 2 : Sources d'émissions + Alertes ─── -->
+        <div class="mt-6 grid gap-6 lg:grid-cols-5">
+
+          <!-- Sources d'émissions (3 cols) -->
+          <section class="lg:col-span-3 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm" aria-labelledby="sources-heading">
+            <h2 id="sources-heading" class="text-base font-semibold text-gray-900">Sources d'émissions</h2>
+
+            <ul class="mt-5 space-y-5" role="list">
+              <!-- Logistique -->
+              <li class="flex items-center gap-4">
+                <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-gray-500" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.029-.504.899-1.11l-1.222-5.7a1.125 1.125 0 0 0-1.1-.89H6.852"/></svg>
+                </span>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-gray-700">Logistique &amp; Transport</p>
+                    <p class="text-sm font-semibold text-gray-900">42%</p>
+                  </div>
+                  <div class="mt-2 h-1.5 w-full rounded-full bg-gray-100" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="Logistique et Transport : 42 pourcent">
+                    <div class="h-1.5 rounded-full bg-brand-700" style="width:42%"></div>
+                  </div>
+                </div>
+              </li>
+              <!-- Production -->
+              <li class="flex items-center gap-4">
+                <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-gray-500" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 4.5H21"/></svg>
+                </span>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-gray-700">Production Industrielle</p>
+                    <p class="text-sm font-semibold text-gray-900">35%</p>
+                  </div>
+                  <div class="mt-2 h-1.5 w-full rounded-full bg-gray-100" role="progressbar" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100" aria-label="Production Industrielle : 35 pourcent">
+                    <div class="h-1.5 rounded-full bg-brand-700" style="width:35%"></div>
+                  </div>
+                </div>
+              </li>
+              <!-- Consommation -->
+              <li class="flex items-center gap-4">
+                <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-gray-500" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m3.75 13.5 10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75Z"/></svg>
+                </span>
+                <div class="flex-1">
+                  <div class="flex items-center justify-between">
+                    <p class="text-sm font-medium text-gray-700">Consommation Énergétique</p>
+                    <p class="text-sm font-semibold text-gray-900">23%</p>
+                  </div>
+                  <div class="mt-2 h-1.5 w-full rounded-full bg-gray-100" role="progressbar" aria-valuenow="23" aria-valuemin="0" aria-valuemax="100" aria-label="Consommation Énergétique : 23 pourcent">
+                    <div class="h-1.5 rounded-full bg-brand-700" style="width:23%"></div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </section>
+
+          <!-- Alertes récentes (2 cols) -->
+          <section class="lg:col-span-2 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm" aria-labelledby="alerts-heading">
+            <div class="flex items-center justify-between">
+              <h2 id="alerts-heading" class="text-base font-semibold text-gray-900">Alertes récentes</h2>
+              <span class="inline-flex items-center rounded-full bg-red-50 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wide text-red-600">3 prioritaires</span>
+            </div>
+
+            <ul class="mt-5 space-y-4" role="list">
+              <!-- Alerte critique -->
+              <li class="flex gap-3 rounded-xl bg-red-50/60 p-3">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-red-100 text-red-600" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z"/></svg>
+                </span>
+                <div>
+                  <p class="text-sm font-semibold text-gray-900">Pic d'émission – Site Lyon</p>
+                  <p class="mt-0.5 text-xs text-gray-500">Dépassement de 15% du seuil critique détecté à 08:30.</p>
+                </div>
+              </li>
+              <!-- Alerte info -->
+              <li class="flex gap-3 rounded-xl bg-blue-50/60 p-3">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-100 text-blue-600" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z"/></svg>
+                </span>
+                <div>
+                  <p class="text-sm font-semibold text-gray-900">Données manquantes</p>
+                  <p class="mt-0.5 text-xs text-gray-500">Le capteur du bâtiment C ne transmet plus de données.</p>
+                </div>
+              </li>
+              <!-- Alerte succès -->
+              <li class="flex gap-3 rounded-xl bg-brand-50/60 p-3">
+                <span class="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-700" aria-hidden="true">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+                </span>
+                <div>
+                  <p class="text-sm font-semibold text-gray-900">Objectif Trimestriel</p>
+                  <p class="mt-0.5 text-xs text-gray-500">Félicitations, vous avez réduit vos émissions de 5%.</p>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- ─── Row 3 : CTA Banner ─── -->
+        <section class="mt-6 overflow-hidden rounded-2xl bg-gradient-to-br from-brand-800 to-brand-900 px-6 py-8 text-white sm:px-10" aria-labelledby="cta-heading">
+          <h2 id="cta-heading" class="text-xl font-bold sm:text-2xl">Prêt pour votre rapport annuel ?</h2>
+          <p class="mt-2 max-w-xl text-sm text-brand-200">Toutes vos données sont synchronisées et validées. Générez votre rapport de durabilité conforme aux normes CSRD en un seul clic.</p>
+          <button type="button" class="mt-5 inline-flex items-center gap-2 rounded-lg bg-white px-5 py-2.5 text-sm font-semibold text-brand-800 shadow hover:bg-brand-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-800 transition">
+            Exporter le Rapport CSRD
+          </button>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

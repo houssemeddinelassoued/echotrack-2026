@@ -1,0 +1,48 @@
+# Build outputs
+target/
+build/
+out/
+dist/
+
+# Dependency and package caches
+.mvn/wrapper/maven-wrapper.jar
+node_modules/
+
+# IDE and local workspace metadata
+.idea/
+.classpath
+.project
+.settings/
+*.iml
+
+# Logs and reports
+*.log
+logs/
+coverage/
+test-results/
+surefire-reports/
+failsafe-reports/
+
+# Generated binaries and archives
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar
+*.gz
+
+# Local environment and secrets
+.env
+.env.*
+*.local
+*.secret
+*.key
+*.pem
+
+# Temporary and OS files
+tmp/
+temp/
+*.tmp
+.DS_Store
+Thumbs.db
